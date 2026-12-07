@@ -1,0 +1,24 @@
+# Build e cache
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android Studio
+.idea/
+*.iml
+
+# Configuração local
+local.properties
+
+# Chave de assinatura e senha (NUNCA enviar)
+*.jks
+*.keystore
+keystore.properties
+
+# APKs
+*.apk
+*.aab
