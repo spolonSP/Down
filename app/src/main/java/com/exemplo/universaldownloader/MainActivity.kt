@@ -140,9 +140,33 @@ fun extractMediaUrl(url: String): String? {
     }
 }
 
-fun extractVideo(url: String): String? = url
-fun extractPhoto(url: String): String? = url
-fun extractGeneric(url: String): String? = url
+fun extractVideo(url: String): String? {
+    return try {
+        val doc = Jsoup.connect(url + "?__a=1&__d=dis").get()
+        val metaVideo = doc.select("meta[property=og:video]").attr("content")
+        if (metaVideo.isNotEmpty()) return metaVideo
+        null
+    } catch (e: Exception) {
+        null
+    }
+}
+
+fun extractPhoto(url: String): String? {
+    return try {
+        val doc = Jsoup.connect(url + "?__a=1&__d=dis").get()
+        val metaImage = doc.select("meta[property=og:image]").attr("content")
+        if (metaImage.isNotEmpty()) return metaImage
+
+        val twitterImage = doc.select("meta[name=twitter:image]").attr("content")
+        if (twitterImage.isNotEmpty()) return twitterImage
+        null
+    } catch (e: Exception) {
+        null
+    }
+}
+
+fun extractGeneric(url: String): String? = extractPhoto(url)
+
 
 fun downloadFile(context: Context, url: String, fileName: String = "media_${System.currentTimeMillis()}.mp4") {
     val request = DownloadManager.Request(Uri.parse(url))
